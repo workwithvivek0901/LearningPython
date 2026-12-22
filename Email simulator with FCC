@@ -1,3 +1,6 @@
+#importing datetime 
+import datetime
+
 #creating an Email class
 class Email:
 #giving the email class required 4 parameters 
@@ -6,6 +9,8 @@ class Email:
         self.receiver = receiver
         self.subject = subject
         self.body = body
+#adding time stamp to the emails to get the information when the email is went and received    
+        self.timestamp=datetime.datetime.now()
         #assigning the read receit to false for default
         self.read = False
 #making method for read receit and assigning it to true if user opens the email
@@ -18,12 +23,14 @@ class Email:
         print(f"{'From:':<10}{self.sender.name}")
         print(f"{'To:':<10}{self.receiver.name}")
         print(f"{'Subject:':<10}{self.subject}")
+#showing time stamp when full email is displayed
+        print(f"{'Received:':<10}{self.timestamp:%Y-%m-%d %H:%M}")
         print(f"{'Body:':<10}{self.body}")
         print(f"{'':-^29}\n")
 #making status of read and unread with the condition
-    def __str__(self):
+   def __str__(self):
         status = 'Read' if self.read else 'Unread'
-        return f'[{status:<6}] From: {self.sender.name:<10} | Subject: {self.subject}'
+        return f'[{status:<6}] From: {self.sender.name:<10} | Subject: {self.subject:<15.15} | Time: {self.timestamp:%Y-%m-%d %H:%M}'
 #making a user that will use the email for sending and receiving emails     
 class User:
     def __init__(self, name):
@@ -33,6 +40,15 @@ class User:
     def send_email(self, receiver, subject, body):
         email = Email(sender=self, receiver=receiver, subject=subject, body=body)
         receiver.inbox.receive_email(email)
+        print(f'Email sent from {self.name} to {receiver.name}!\n')
+#making a inbox check to check your inbox with your name as a header
+    def check_inbox(self):
+        print(f'\n{self.name}\'s Inbox:')
+        self.inbox.list_emails()
+    def read_email(self,index):
+        self.inbox.read_email(index)
+    def delete_email(self,index):
+        self.inbox.delete_email(index)
 #making class Inbox for checking emails that are in the inbox
 class Inbox:
     def __init__(self):
@@ -48,3 +64,57 @@ class Inbox:
         print('\nYour Emails:')  
         for i, email in enumerate(self.emails,start=1):
             print(f'{i:>2}. {email}')
+#making a method to read emails using the list number
+def read_email(self,index):
+        if not self.emails:
+            print('Inbox is empty.\n')
+            return
+        actual_index=index-1 
+    #checking weather index given is less than zero or greater than the emails list 
+        if actual_index<0 or actual_index>= len(self.emails):
+            print('Invalid email number.\n')
+            return
+            self.emails[actual_index].display_full_email()
+#making a method to delete emails using del inbuilt keyword and handling if an invalid index number is given
+def delete_email(self,index):
+        if not self.emails:
+            print('Inbox is empty.\n')
+            return 
+            actual_index = index-1
+        if actual_index<0 or actual_index>= len(self.emails):
+            print('Invalid email number.\n')
+            return
+            del(self.emails[actual_index])
+            print('Email deleted.\n')
+
+#for practice creating a datetime stamp for now
+#now =datetime.datetime.now()
+#print(f'{now:%d/%m/%y [%H:%M]}')
+#current_time= datetime.datetime.now()
+#print(f'{current_time:%H:%M:%S}')
+
+#making two users Tory and Ramy 
+def main():
+#making a user tory
+    tory=User('Tory')
+#making a user ramy
+    ramy=User('Ramy')
+#sending a email from tory to ramy
+    tory.send_email(ramy,'Hello','Hi Ramy, just saying hello!')    
+#sending a email from ramy to tory
+    ramy.send_email(tory,'Re: Hello','Hi Tory, hope you are fine.')
+#sending another email from tory to ramy
+    tory.send_email(ramy,'Quarterly budget review', 'The meeting is moved to Friday.')
+#checking ramy's inbox
+    ramy.check_inbox()
+#reading first email
+    ramy.read_email(1)
+#checking inbox again to check if the status of that email turns from unread to read 
+    ramy.check_inbox()
+#deleting first email from ramy's inbox
+    ramy.delete_email(1)
+#checking ramy's inbox if the first email deleted
+    ramy.check_inbox()
+if __name__ == '__main__':
+    main()
+#Building an Email Simulator completes Hurrey!!
