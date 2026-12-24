@@ -1,0 +1,35 @@
+#making a class name Cart
+class Cart:
+    def __init__(self):
+# making an item list with empty list
+        self.items = []
+# making a method to add item in item list
+    def add(self, item):
+        self.items.append(item)
+#making a method to remove item in item list
+    def remove(self, item):
+#making a condition that item only can be removed from list if it already exists in the list 
+        if item in self.items:
+            self.items.remove(item)
+        else:
+            print(f'{item} is not in cart')
+
+    def list_items(self):
+        return self.items
+#making a method to check the lenght of list or we can say to check how many items are there in the list 
+    def __len__(self):
+        return len(self.items)
+#making a method to get to a item using index number 
+    def __getitem__(self, index):
+        return self.items[index]
+#making a method to check if a item exists in the item list
+    def __contains__(self, item):
+        return item in self.items
+#making a method to make the item list iterable
+    def __iter__(self):
+        return iter(self.items)
+
+cart = Cart()
+cart.add('Laptop')
+print(len(cart))        # 1
+print('Laptop' in cart) # True
